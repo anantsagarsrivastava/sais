@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-04T21:15:07.465357+00:00",
+  "dataset": {
+    "file": "datasets/raw/yield_df.csv",
+    "total_rows": 28242,
+    "train_rows": 22593,
+    "test_rows": 5649,
+    "num_countries": 101,
+    "crops": [
+      "Cassava",
+      "Maize",
+      "Plantains and others",
+      "Potatoes",
+      "Rice, paddy",
+      "Sorghum",
+      "Soybeans",
+      "Sweet potatoes",
+      "Wheat",
+      "Yams"
+    ],
+    "year_range": [
+      1990,
+      2013
+    ],
+    "target_unit": "kg/ha (converted from FAO hg/ha)"
+  },
+  "model_comparisons": [
+    {
+      "model_name": "Linear Regression",
+      "mae_kg_per_ha": 2799.78,
+      "rmse_kg_per_ha": 4150.23,
+      "r2_score": 0.7625
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "mae_kg_per_ha": 581.89,
+      "rmse_kg_per_ha": 1377.13,
+      "r2_score": 0.9739
+    },
+    {
+      "model_name": "XGBoost Regressor",
+      "mae_kg_per_ha": 961.58,
+      "rmse_kg_per_ha": 1638.46,
+      "r2_score": 0.963
+    }
+  ],
+  "selected_model": {
+    "model_name": "Random Forest Regressor",
+    "model_version": "harvest_random_forest_regressor_v1",
+    "mae_kg_per_ha": 581.89,
+    "rmse_kg_per_ha": 1377.13,
+    "r2_score": 0.9739,
+    "per_crop_rmse_kg_per_ha": {
+      "Cassava": 1861.54,
+      "Maize": 724.66,
+      "Plantains and others": 2782.46,
+      "Potatoes": 2397.23,
+      "Rice, paddy": 526.89,
+      "Sorghum": 488.74,
+      "Soybeans": 232.28,
+      "Sweet potatoes": 1990.13,
+      "Wheat": 368.63,
+      "Yams": 1096.77
+    }
+  },
+  "dataset_limitations": [
+    "FAO/World Bank yield_df.csv captures country-level historical annual yields (1990\u20132013) across 10 major crops rather than parcel-level soil NPK trials.",
+    "Crops outside the 10 trained FAO classes receive an agronomic harvest-window estimate only, with yield prediction transparently omitted.",
+    "Estimated harvest dates and crop durations are computed from documented agronomic maturity ranges adjusted for temperature and irrigation, because yield_df.csv does not contain sowing-to-harvest day counts.",
+    "Yield estimates carry +/- RMSE uncertainty intervals and should be used as planning guidance rather than guaranteed output."
+  ]
+}

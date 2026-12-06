@@ -1,0 +1,208 @@
+{
+  "generated_at": "2026-12-04T21:24:39.008285+00:00",
+  "architecture": "MobileNetV3-Small (PyTorch Transfer Learning)",
+  "model_version": "plantvillage_mobilenetv3_small_v1",
+  "dataset": {
+    "source": "spMohanty/PlantVillage-Dataset (raw/color subset)",
+    "total_images": 600,
+    "train_images": 480,
+    "val_images": 120,
+    "num_classes": 10,
+    "classes": [
+      "Corn_(maize)___Common_rust_",
+      "Corn_(maize)___healthy",
+      "Potato___Early_blight",
+      "Potato___healthy",
+      "Potato___Late_blight",
+      "Tomato___Bacterial_spot",
+      "Tomato___Early_blight",
+      "Tomato___healthy",
+      "Tomato___Late_blight",
+      "Tomato___Septoria_leaf_spot"
+    ],
+    "class_counts": {
+      "Corn_(maize)___Common_rust_": 60,
+      "Corn_(maize)___healthy": 60,
+      "Potato___Early_blight": 60,
+      "Potato___healthy": 60,
+      "Potato___Late_blight": 60,
+      "Tomato___Bacterial_spot": 60,
+      "Tomato___Early_blight": 60,
+      "Tomato___healthy": 60,
+      "Tomato___Late_blight": 60,
+      "Tomato___Septoria_leaf_spot": 60
+    }
+  },
+  "metrics": {
+    "val_accuracy": 0.8917,
+    "val_precision_macro": 0.923,
+    "val_recall_macro": 0.8917,
+    "val_f1_macro": 0.8769,
+    "confusion_matrix": [
+      [
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        3,
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12
+      ]
+    ]
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.113,
+      "train_accuracy": 0.6479,
+      "val_accuracy": 0.5917
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2697,
+      "train_accuracy": 0.9083,
+      "val_accuracy": 0.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1981,
+      "train_accuracy": 0.9375,
+      "val_accuracy": 0.7833
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0851,
+      "train_accuracy": 0.9771,
+      "val_accuracy": 0.8167
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0789,
+      "train_accuracy": 0.9729,
+      "val_accuracy": 0.9083
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0349,
+      "train_accuracy": 0.9938,
+      "val_accuracy": 0.8917
+    }
+  ],
+  "dataset_limitations": [
+    "Trained on a 10-class curated PlantVillage subset (60 images per class, 600 images total) for rapid local CPU reproducibility.",
+    "PlantVillage images are typically captured on uniform lab backgrounds; complex field lighting, overlapping leaves, or shadows can reduce real-world confidence.",
+    "Trained only on Tomato (5 classes), Potato (3 classes), and Maize/Corn (2 classes); leaves from other species may trigger false matches or low-confidence warnings.",
+    "Visual classification is an advisory screening aid and never a definitive diagnosis."
+  ]
+}
